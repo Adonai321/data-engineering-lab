@@ -125,14 +125,33 @@ def main(archivo: Path = VENTAS_FILE, modo_carga: str = "full") -> None:
                     hash_archivo=hash_archivo,
                 )
 
+                aptos_omitidos = len(df_aptos_final) - aptos_insertados
+                rechazados_omitidos = len(df_rechazados_final) - rechazados_insertados
+                revision_omitidos = len(df_revision_final) - revision_insertados
+
             logger.info(
-                "Persistencia completada: %s aptos, %s rechazados y %s en revisión insertados (procesados: %s, %s, %s).",
+                "Persistencia completada: %s aptos, %s rechazados y %s en revisión insertados.",
                 aptos_insertados,
                 rechazados_insertados,
                 revision_insertados,
+            )
+            logger.info(
+                "Carga de aptos: %s procesados, %s insertados y %s omitidos.",
                 len(df_aptos_final),
+                aptos_insertados,
+                aptos_omitidos,
+            )
+            logger.info(
+                "Carga de rechazados: %s procesados, %s insertados y %s omitidos.",
                 len(df_rechazados_final),
+                rechazados_insertados,
+                rechazados_omitidos,
+            )
+            logger.info(
+                "Carga de revisión: %s procesados, %s insertados y %s omitidos.",
                 len(df_revision_final),
+                revision_insertados,
+                revision_omitidos,
             )
 
         else:
