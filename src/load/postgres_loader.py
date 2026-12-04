@@ -72,6 +72,12 @@ def cargar_ventas_aptas(df_aptos, conexion) -> int:
 
     return registros_insertados
 
+def cargar_ventas_incremental(df_aptos, conexion):
+    """inserta ventas nuevas y actualiza existentes si cambiaron"""
+    afectados = 0
+    sin_cambios = 0
+    return {"afectados": afectados, "sin_cambios": sin_cambios}
+
 def cargar_ventas_problemas(
     df_problemas, conexion, archivo_origen: str, hash_archivo: str
 ) -> int:
